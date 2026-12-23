@@ -317,10 +317,10 @@ impl ItemLevel {
                 Level { level: 20, required_score: 21, name: "Quackston's Own " },
             ],
             Self::KillEaterOperationContractRank => &[
-                Level { level: 0, required_score: 2500, name: "Gravel" },
-                Level { level: 1, required_score: 5000, name: "Bronze" },
-                Level { level: 2, required_score: 6840, name: "Silver" },
-                Level { level: 3, required_score: 6840, name: "Australium" },
+                Level { level: 0, required_score: 1000, name: "Gravel" },
+                Level { level: 1, required_score: 2000, name: "Bronze" },
+                Level { level: 2, required_score: 3000, name: "Silver" },
+                Level { level: 3, required_score: 3000, name: "Australium" },
             ],
             Self::KillEaterHalloweenSoulsRank => &[
                 Level { level: 0, required_score: 666, name: "Sad" },
@@ -513,6 +513,16 @@ mod tests {
         }
         
         assert_eq!(ItemLevel::JournalDuckBadge.levels().len(), 21);
+    }
+    
+    #[test]
+    fn contract_ranks_have_their_own_scores() {
+        let scores = |rank: ItemLevel| rank.levels().iter().map(|level| level.required_score).collect::<Vec<_>>();
+        
+        // Both as in the `item_levels` of items_game.txt.
+        assert_eq!(scores(ItemLevel::KillEaterOperationContractRank), [1000, 2000, 3000, 3000]);
+        assert_eq!(scores(ItemLevel::KillEaterContractPointsEarnedRank), [2500, 5000, 6840, 6840]);
+        assert_eq!(ItemLevel::KillEaterOperationContractRank.score_level(3000).name, "Australium");
     }
     
     #[test]
