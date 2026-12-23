@@ -566,7 +566,7 @@ impl TryFrom<&Spell> for FootprintsSpell {
 impl From<FootprintsSpell> for ItemAttribute {
     fn from(val: FootprintsSpell) -> Self {
         ItemAttribute {
-            defindex: PaintSpell::DEFINDEX,
+            defindex: FootprintsSpell::DEFINDEX,
             value: val.attribute_value(),
             float_value: val.attribute_float_value(),
         }
@@ -577,6 +577,14 @@ impl From<FootprintsSpell> for ItemAttribute {
 mod tests {
     use super::*;
     use std::str::FromStr;
+    
+    #[test]
+    fn footprints_spell_has_its_own_defindex() {
+        let attribute = ItemAttribute::from(FootprintsSpell::HeadlessHorseshoes);
+        
+        assert_eq!(attribute.defindex, FootprintsSpell::DEFINDEX);
+        assert_eq!(attribute.defindex, Spell::DEFINDEX_FOOTPRINTS);
+    }
     
     #[derive(Debug, Serialize, Deserialize, Eq, PartialEq)]
     struct SpellAttribute {
