@@ -187,6 +187,9 @@ impl StockWeapon {
             Self::FlameThrower => Some(208),
             Self::Pistol => Some(209),
             Self::Revolver => Some(210),
+            Self::MediGun => Some(211),
+            Self::InvisWatch => Some(212),
+            Self::ConstructionPDA => Some(737),
             _ => None,
         }
     }
@@ -252,7 +255,7 @@ impl StockWeapon {
         match self {
             Self::Bat => ItemSlot::Melee,
             Self::Scattergun => ItemSlot::Primary,
-            Self::Bottle => ItemSlot::Secondary,
+            Self::Bottle => ItemSlot::Melee,
             Self::FireAxe => ItemSlot::Melee,
             Self::FlameThrower => ItemSlot::Primary,
             Self::Kukri => ItemSlot::Melee,
@@ -312,6 +315,51 @@ impl TryFrom<&u32> for StockWeapon {
 #[cfg(test)]
 mod tests {
     use super::*;
+    
+    #[test]
+    fn slots_and_classes_agree() {
+        use crate::ItemSlot;
+        use strum::IntoEnumIterator;
+        use std::collections::HashSet;
+        
+        for weapon in StockWeapon::iter() {
+            assert!(weapon.item_slot().stock_weapons().contains(&weapon), "{weapon:?}");
+            
+            // The PDA is left out of `class_stock_weapons` on purpose.
+            if weapon == StockWeapon::PDA {
+                continue;
+            }
+            
+            for class in Class::iter() {
+                assert_eq!(
+                    weapon.used_by_class(class),
+                    StockWeapon::class_stock_weapons(class).contains(&weapon),
+                    "{weapon:?} {class:?}",
+                );
+            }
+        }
+        
+        for slot in ItemSlot::iter() {
+            let weapons = slot.stock_weapons();
+            
+            assert_eq!(weapons.iter().collect::<HashSet<_>>().len(), weapons.len(), "{slot:?}");
+        }
+    }
+    
+    #[test]
+    fn econ_defindexes_match_docs() {
+        use strum::IntoEnumIterator;
+        
+        for weapon in StockWeapon::iter() {
+            let defindexes = weapon.defindexes();
+            
+            if matches!(weapon, StockWeapon::DestructionPDA | StockWeapon::PDA | StockWeapon::DisguiseKit) {
+                assert_eq!(weapon.econ_defindex(), None);
+            } else {
+                assert_eq!(weapon.econ_defindex(), defindexes.last().copied(), "{weapon:?}");
+            }
+        }
+    }
     
     #[test]
     fn tries_from_primitive() {
