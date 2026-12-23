@@ -305,22 +305,16 @@ impl ItemLevel {
                 Level { level: 8, required_score: 9, name: "Perfectly Preened " },
                 Level { level: 9, required_score: 10, name: "Duckalicious " },
                 Level { level: 10, required_score: 11, name: "Quacktastic " },
+                Level { level: 11, required_score: 12, name: "Duckrageous " },
                 Level { level: 12, required_score: 13, name: "Feather-Ruffling " },
-                Level { level: 6, required_score: 10000, name: "Cheerful" },
-                Level { level: 7, required_score: 12000, name: "Joyous" },
-                Level { level: 8, required_score: 14000, name: "Dignified" },
-                Level { level: 9, required_score: 16000, name: "Proud" },
-                Level { level: 10, required_score: 18000, name: "Noble" },
-                Level { level: 11, required_score: 20000, name: "Honored" },
-                Level { level: 12, required_score: 22000, name: "Exalted" },
-                Level { level: 13, required_score: 24000, name: "Breathtaking" },
-                Level { level: 14, required_score: 26000, name: "Outrageous" },
-                Level { level: 15, required_score: 28000, name: "Spectacular" },
-                Level { level: 16, required_score: 30000, name: "Majestic" },
-                Level { level: 17, required_score: 32000, name: "Epic" },
-                Level { level: 18, required_score: 34000, name: "Legendary" },
-                Level { level: 19, required_score: 36000, name: "Australian" },
-                Level { level: 20, required_score: 38000, name: "Merasmus's Own" },
+                Level { level: 13, required_score: 14, name: "Down-Melting " },
+                Level { level: 14, required_score: 15, name: "Plumage-Clearing " },
+                Level { level: 15, required_score: 16, name: "Reduckulous " },
+                Level { level: 16, required_score: 17, name: "Quackphoric " },
+                Level { level: 17, required_score: 18, name: "Positively Duckulent " },
+                Level { level: 18, required_score: 19, name: "Legenducky " },
+                Level { level: 19, required_score: 20, name: "Specquackular " },
+                Level { level: 20, required_score: 21, name: "Quackston's Own " },
             ],
             Self::KillEaterOperationContractRank => &[
                 Level { level: 0, required_score: 2500, name: "Gravel" },
@@ -511,6 +505,15 @@ impl fmt::Display for Level {
 #[cfg(test)]
 mod tests {
     use super::*;
+    
+    #[test]
+    fn duck_badge_levels_count_up() {
+        for (i, level) in ItemLevel::JournalDuckBadge.levels().iter().enumerate() {
+            assert_eq!(level.level, i as u32);
+        }
+        
+        assert_eq!(ItemLevel::JournalDuckBadge.levels().len(), 21);
+    }
     
     #[test]
     fn hales_own() {
