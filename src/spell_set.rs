@@ -599,21 +599,21 @@ mod tests {
     
     #[test]
     fn holds_one_spell_of_each_type() {
-        let mut spell_set = SpellSet::double(Spell::DieJob, Spell::Exorcism);
+        let mut spell_set = SpellSet::double(Spell::DieJob, Spell::VoicesFromBelow);
         
         assert!(spell_set.insert_or_replace_last(Spell::ChromaticCorruption));
-        assert_eq!(spell_set, SpellSet::double(Spell::ChromaticCorruption, Spell::Exorcism));
+        assert_eq!(spell_set, SpellSet::double(Spell::ChromaticCorruption, Spell::VoicesFromBelow));
         
         let mut spell_set = SpellSet::single(Spell::DieJob);
         
         assert!(spell_set.insert_or_replace_last(Spell::ChromaticCorruption));
         assert_eq!(spell_set, SpellSet::single(Spell::ChromaticCorruption));
         
-        let mut spell_set = SpellSet::double(Spell::DieJob, Spell::Exorcism);
+        let mut spell_set = SpellSet::double(Spell::DieJob, Spell::VoicesFromBelow);
         
-        assert!(!spell_set.replace(&Spell::Exorcism, Spell::ChromaticCorruption));
+        assert!(!spell_set.replace(&Spell::VoicesFromBelow, Spell::ChromaticCorruption));
         assert!(spell_set.replace(&Spell::DieJob, Spell::ChromaticCorruption));
-        assert_eq!(spell_set, SpellSet::double(Spell::ChromaticCorruption, Spell::Exorcism));
+        assert_eq!(spell_set, SpellSet::double(Spell::ChromaticCorruption, Spell::VoicesFromBelow));
     }
     
     #[test]
