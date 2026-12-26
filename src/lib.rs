@@ -112,7 +112,7 @@ pub use wear::Wear;
 #[cfg(any(feature = "sqlx-postgres-0_8", feature = "sqlx-postgres-0_9"))]
 mod sqlx_macros;
 
-#[cfg(feature = "sqlx-postgres-0_8")]
+#[cfg(all(feature = "sqlx-postgres-0_8", not(feature = "sqlx-postgres-0_9")))]
 pub use sqlx_08 as sqlx;
 
 #[cfg(all(feature = "sqlx-postgres-0_9", not(feature = "sqlx-postgres-0_8")))]

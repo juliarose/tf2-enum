@@ -55,7 +55,8 @@ macro_rules! impl_from_u32 {
         }
     };
 }
-    
+
+// Macro for building attribute definitions.
 macro_rules! impl_attr {
     (
         unit,

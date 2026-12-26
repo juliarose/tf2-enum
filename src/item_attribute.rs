@@ -1,4 +1,4 @@
-//! Serialization utilities.
+//! Item attribute container.
 
 use crate::AttributeValue;
 use crate::serialize::option_float_as_integers_when_whole;
