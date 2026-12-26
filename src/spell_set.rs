@@ -517,9 +517,9 @@ impl<'de> Deserialize<'de> for SpellSet {
     where
         D: Deserializer<'de>,
     {
-        struct StrangePartSetVisitor;
+        struct SpellSetVisitor;
         
-        impl<'de> Visitor<'de> for StrangePartSetVisitor {
+        impl<'de> Visitor<'de> for SpellSetVisitor {
             type Value = SpellSet;
 
             fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
@@ -588,7 +588,7 @@ impl<'de> Deserialize<'de> for SpellSet {
             }
         }
         
-        deserializer.deserialize_seq(StrangePartSetVisitor)
+        deserializer.deserialize_seq(SpellSetVisitor)
     }
 }
     

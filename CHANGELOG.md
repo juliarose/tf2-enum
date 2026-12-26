@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.14.1 (2026-12-25)
+
+### Fixed
+- Give footprints spells their own defindex as an `ItemAttribute` <https://github.com/juliarose/tf2-enum/pull/1>.
+- Fix the slot and the lists of stock weapons <https://github.com/juliarose/tf2-enum/pull/1>.
+-  Fix the levels of the Duck Badge <https://github.com/juliarose/tf2-enum/pull/1>.
+- Fix which strange parts are for cosmetics <https://github.com/juliarose/tf2-enum/pull/1>.
+- Fix the required scores of the contract ranks <https://github.com/juliarose/tf2-enum/pull/1>.
+- Keep `SpellSet` from holding two spells of one type <https://github.com/juliarose/tf2-enum/pull/1>.
+- Use spells that can be on one item in the test <https://github.com/juliarose/tf2-enum/pull/1>.
 ## 0.14.0 (2025-08-21)
 
 ### Added
@@ -14,6 +24,7 @@
 - `#[non_exhaustive]` for enumerated types where it makes the most sense, like `Capability`.
 - Missing known variants for `Capability`.
 - sqlx bindings for Postgres, enabled with `sqlx-postgres-0_8` and `sqlx-postgres-0_9` feature.
+- Aliases for strange parts with "Uber" in their name.
 
 ### Changed
 - Renamed "Uber" strings to be "Über" to match recent changes.
