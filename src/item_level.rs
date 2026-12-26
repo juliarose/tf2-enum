@@ -305,28 +305,22 @@ impl ItemLevel {
                 Level { level: 8, required_score: 9, name: "Perfectly Preened " },
                 Level { level: 9, required_score: 10, name: "Duckalicious " },
                 Level { level: 10, required_score: 11, name: "Quacktastic " },
+                Level { level: 11, required_score: 12, name: "Duckrageous " },
                 Level { level: 12, required_score: 13, name: "Feather-Ruffling " },
-                Level { level: 6, required_score: 10000, name: "Cheerful" },
-                Level { level: 7, required_score: 12000, name: "Joyous" },
-                Level { level: 8, required_score: 14000, name: "Dignified" },
-                Level { level: 9, required_score: 16000, name: "Proud" },
-                Level { level: 10, required_score: 18000, name: "Noble" },
-                Level { level: 11, required_score: 20000, name: "Honored" },
-                Level { level: 12, required_score: 22000, name: "Exalted" },
-                Level { level: 13, required_score: 24000, name: "Breathtaking" },
-                Level { level: 14, required_score: 26000, name: "Outrageous" },
-                Level { level: 15, required_score: 28000, name: "Spectacular" },
-                Level { level: 16, required_score: 30000, name: "Majestic" },
-                Level { level: 17, required_score: 32000, name: "Epic" },
-                Level { level: 18, required_score: 34000, name: "Legendary" },
-                Level { level: 19, required_score: 36000, name: "Australian" },
-                Level { level: 20, required_score: 38000, name: "Merasmus's Own" },
+                Level { level: 13, required_score: 14, name: "Down-Melting " },
+                Level { level: 14, required_score: 15, name: "Plumage-Clearing " },
+                Level { level: 15, required_score: 16, name: "Reduckulous " },
+                Level { level: 16, required_score: 17, name: "Quackphoric " },
+                Level { level: 17, required_score: 18, name: "Positively Duckulent " },
+                Level { level: 18, required_score: 19, name: "Legenducky " },
+                Level { level: 19, required_score: 20, name: "Specquackular " },
+                Level { level: 20, required_score: 21, name: "Quackston's Own " },
             ],
             Self::KillEaterOperationContractRank => &[
-                Level { level: 0, required_score: 2500, name: "Gravel" },
-                Level { level: 1, required_score: 5000, name: "Bronze" },
-                Level { level: 2, required_score: 6840, name: "Silver" },
-                Level { level: 3, required_score: 6840, name: "Australium" },
+                Level { level: 0, required_score: 1000, name: "Gravel" },
+                Level { level: 1, required_score: 2000, name: "Bronze" },
+                Level { level: 2, required_score: 3000, name: "Silver" },
+                Level { level: 3, required_score: 3000, name: "Australium" },
             ],
             Self::KillEaterHalloweenSoulsRank => &[
                 Level { level: 0, required_score: 666, name: "Sad" },
@@ -511,6 +505,25 @@ impl fmt::Display for Level {
 #[cfg(test)]
 mod tests {
     use super::*;
+    
+    #[test]
+    fn duck_badge_levels_count_up() {
+        for (i, level) in ItemLevel::JournalDuckBadge.levels().iter().enumerate() {
+            assert_eq!(level.level, i as u32);
+        }
+        
+        assert_eq!(ItemLevel::JournalDuckBadge.levels().len(), 21);
+    }
+    
+    #[test]
+    fn contract_ranks_have_their_own_scores() {
+        let scores = |rank: ItemLevel| rank.levels().iter().map(|level| level.required_score).collect::<Vec<_>>();
+        
+        // Both as in the `item_levels` of items_game.txt.
+        assert_eq!(scores(ItemLevel::KillEaterOperationContractRank), [1000, 2000, 3000, 3000]);
+        assert_eq!(scores(ItemLevel::KillEaterContractPointsEarnedRank), [2500, 5000, 6840, 6840]);
+        assert_eq!(ItemLevel::KillEaterOperationContractRank.score_level(3000).name, "Australium");
+    }
     
     #[test]
     fn hales_own() {

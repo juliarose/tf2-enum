@@ -194,6 +194,17 @@ impl AttributeSet for SpellSet {
             return false;
         }
         
+        // An item has one spell of each type at most, so one of the same type has to go.
+        let attribute_defindex = spell.attribute_defindex();
+        
+        if let Some(slot) = self.inner
+            .iter_mut()
+            .find(|slot| slot.map(|s| s.attribute_defindex()) == Some(attribute_defindex))
+        {
+            *slot = Some(spell);
+            return true;
+        }
+        
         if let Some(slot) = self.inner.iter_mut().find(|slot| slot.is_none()) {
             *slot = Some(spell);
             return true;
@@ -243,6 +254,15 @@ impl AttributeSet for SpellSet {
     /// Replaces a spell in the set with a new spell. `false` if the spell was not present.
     fn replace(&mut self, spell: &Spell, new_spell: Spell) -> bool {
         if !self.contains(spell) {
+            return false;
+        }
+        
+        // The other spell can't have the type of the new one.
+        if self.inner
+            .iter()
+            .flatten()
+            .any(|s| s != spell && s.attribute_defindex() == new_spell.attribute_defindex())
+        {
             return false;
         }
         
@@ -576,6 +596,25 @@ impl<'de> Deserialize<'de> for SpellSet {
 mod tests {
     use super::*;
     use std::collections::HashSet;
+    
+    #[test]
+    fn holds_one_spell_of_each_type() {
+        let mut spell_set = SpellSet::double(Spell::DieJob, Spell::VoicesFromBelow);
+        
+        assert!(spell_set.insert_or_replace_last(Spell::ChromaticCorruption));
+        assert_eq!(spell_set, SpellSet::double(Spell::ChromaticCorruption, Spell::VoicesFromBelow));
+        
+        let mut spell_set = SpellSet::single(Spell::DieJob);
+        
+        assert!(spell_set.insert_or_replace_last(Spell::ChromaticCorruption));
+        assert_eq!(spell_set, SpellSet::single(Spell::ChromaticCorruption));
+        
+        let mut spell_set = SpellSet::double(Spell::DieJob, Spell::VoicesFromBelow);
+        
+        assert!(!spell_set.replace(&Spell::VoicesFromBelow, Spell::ChromaticCorruption));
+        assert!(spell_set.replace(&Spell::DieJob, Spell::ChromaticCorruption));
+        assert_eq!(spell_set, SpellSet::double(Spell::ChromaticCorruption, Spell::VoicesFromBelow));
+    }
     
     #[test]
     fn serializes() {

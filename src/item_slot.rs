@@ -74,7 +74,6 @@ impl ItemSlot {
                 StockWeapon::Shovel,
                 StockWeapon::Wrench,
                 StockWeapon::Bonesaw,
-                StockWeapon::Bottle,
             ],
             ItemSlot::PDA => &[
                 StockWeapon::DisguiseKit,

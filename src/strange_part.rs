@@ -336,7 +336,7 @@ impl StrangePart {
     
     /// Is this strange part for cosmetics?
     pub fn is_cosmetic_part(&self) -> bool {
-        matches!(self, Self::Kills | Self::FullHealthKills | Self::Assists | Self::FreezecamTauntAppearances)
+        matches!(self, Self::Kills | Self::FiresSurvived | Self::Assists | Self::FreezecamTauntAppearances)
     }
     
     /// Converts this [`StrangePart`] into its related [`KillEaterScoreType`], if it exists.
@@ -534,6 +534,12 @@ impl TryFrom<&KillEaterScoreType> for StrangePart {
 mod tests {
     use super::*;
     use std::str::FromStr;
+    
+    #[test]
+    fn cosmetic_parts() {
+        assert!(StrangePart::FiresSurvived.is_cosmetic_part());
+        assert!(!StrangePart::FullHealthKills.is_cosmetic_part());
+    }
     
     #[test]
     fn from_str_converts() {
