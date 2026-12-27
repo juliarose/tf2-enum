@@ -336,6 +336,7 @@ impl PartialEq<Self> for SpellSet {
 
 impl Hash for SpellSet {
     fn hash<H: Hasher>(&self, state: &mut H) {
+        // Ensure the hash is order-independent by always hashing the smaller element first.
         if self.inner[0] <= self.inner[1] {
             self.inner[0].hash(state);
             self.inner[1].hash(state);

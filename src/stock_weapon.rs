@@ -249,8 +249,8 @@ impl StockWeapon {
     
     /// Gets the item slot of the weapon for the class.
     /// 
-    /// **Note:** [`StockWeapon::Shotgun`] is a secondary weapon for the Soldier and Pyro classes
-    /// but a primary weapon for the Engineer class. It's returned as [`ItemSlot::Secondary`] here.
+    /// **Note:** [`StockWeapon::Shotgun`] is a secondary weapon for the Soldier, Pyro, and Heavy,
+    /// but a primary weapon for the Engineer. It's returned as [`ItemSlot::Secondary`] here.
     pub fn item_slot(&self) -> ItemSlot {
         match self {
             Self::Bat => ItemSlot::Melee,

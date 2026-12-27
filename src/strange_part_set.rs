@@ -354,9 +354,11 @@ impl PartialEq<Self> for StrangePartSet {
         let mut a = self.inner;
         let mut b = other.inner;
         
+        // First sort the elements.
         a.sort_unstable();
         b.sort_unstable();
         
+        // If both arrays are equal, the sets are equal.
         a == b
     }
 }
@@ -365,6 +367,8 @@ impl Hash for StrangePartSet {
     fn hash<H: Hasher>(&self, state: &mut H) {
         let mut values = self.inner;
         
+        // Ensure the hash is order-independent by sorting the values first.
+        // Stable sort is not needed here, the set should never have equal values regardless.
         values.sort_unstable();
         
         for value in values {
@@ -499,14 +503,31 @@ impl Iterator for StrangePartSetIterator {
     }
 }
 
+/// Formats the set as a comma-separated list of strange parts.
+/// 
+/// ## Examples
+/// ```
+/// use std::fmt::Display;
+/// use tf2_enum::{StrangePart, StrangePartSet, AttributeSet};;
+///
+/// let mut strange_parts = StrangePartSet::new();
+/// 
+/// strange_parts.insert(StrangePart::Dominations);
+/// strange_parts.insert(StrangePart::TauntKills);
+/// 
+/// assert_eq!(format!("{}", strange_parts), "Dominations, Taunt Kills");
+/// ```
 impl fmt::Display for StrangePartSet {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let mut iter = self.into_iter();
         
         if let Some(first) = iter.next() {
+            // The first value is printed specially so that if no other values exist in the set,
+            // there will be no trailing comma. 
             write!(f, "{first}")?;
             
             for s in iter {
+                // Each subsequent element is preceded by a comma.
                 write!(f, ", {s}")?;
             }
         }
@@ -539,6 +560,17 @@ impl Serialize for StrangePartSet {
     }
 }
 
+/// Deserializes from API responses containing strange part attributes in this format:
+/// 
+/// ```json
+/// [
+///     {
+///         "defindex": 214,
+///         "value": 1847,
+///         "float_value": 2.58819826360793713e-42
+///     }
+/// ]
+/// ```
 impl<'de> Deserialize<'de> for StrangePartSet {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
@@ -561,13 +593,16 @@ impl<'de> Deserialize<'de> for StrangePartSet {
                 let mut defindex_map = HashSet::new();
                 
                 while let Some(map) = seq.next_element::<ItemAttribute>()? {
+                    // Check if the defindex belongs to a strange part.
+                    // `StrangePart::Item::DEFINDEX` contains all defindexes for strange parts.
                     if !<Self::Value as AttributeSet>::Item::DEFINDEX.contains(&map.defindex) {
-                        // Skip if defindex is not for a score type
+                        // Skip if defindex is not for a strange part
                         continue;
                     }
                     
                     if defindex_map.contains(&map.defindex) {
-                        // Skip if defindex is already in the set
+                        // Skip if defindex is already in the set.
+                        // We don't need to parse the rest.
                         continue;
                     }
                     
